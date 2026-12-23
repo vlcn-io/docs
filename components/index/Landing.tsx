@@ -7,6 +7,8 @@ import CRSQLiteCode from "./CRSQLiteCode.mdx";
 // @ts-ignore
 import VulcanWebCode from "./VulcanWebCode.mdx";
 // @ts-ignore
+import KvistCode from "./KvistCode.mdx";
+// @ts-ignore
 import RindleCode from "./RindleCode.mdx";
 // @ts-ignore
 import MaterialiteCode from "./MaterialiteCode.mdx";
@@ -59,6 +61,7 @@ export default function Index() {
       </main>
       <div className={style.projects}>
         <h2>Production Software</h2>
+        <Kvist />
         <Rindle />
         <CRSQLite />
         <VulcanWeb />
@@ -178,6 +181,39 @@ function VulcanWeb() {
         <div className={style.isoSponsors}>
           sponsors: <a href="https://electric-sql.com">electric-sql.com</a>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function Kvist() {
+  return (
+    <div className={style.isoCard}>
+      <a
+        href="https://kvistdb.org/"
+        style={{ width: "100%", maxWidth: 180, minWidth: 180 }}
+        className={style.isoImg}
+      >
+        <Image
+          width={180}
+          height={180}
+          alt="isometric Kvist logo"
+          src="/kvist.svg"
+        />
+      </a>
+      <div className={style.isoDesc}>
+        <h3>Kvist</h3>
+        <p>
+          A concurrent-writer MVCC and branching SQLite-compatible database
+          engine that runs over local disk, directly on S3/R2 object storage,
+          over HTTP, or in WebAssembly. Kvist brings wait-free reads,
+          serializable concurrent writes, zero-copy branching, 3-way merges,
+          and built-in full-text and vector search to SQLite.{" "}
+          <a href="https://kvistdb.org/" className={style.more}>
+            Read More...
+          </a>
+        </p>
+        <KvistCode />
       </div>
     </div>
   );

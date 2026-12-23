@@ -1,0 +1,9 @@
+```sql
+-- zero-copy branching and time-travel queries
+CREATE BRANCH 'exp' FROM 'main';
+SELECT * FROM accounts AS OF SNAPSHOT v0;
+
+-- structural diff and 3-way merge
+SELECT * FROM branch_diff('main', 'exp');
+MERGE BRANCH 'exp' INTO 'main';
+```
